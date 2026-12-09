@@ -21,3 +21,5 @@ data.txt
 *.csv
 *.cursor/
 *NYUS_2/
+# Allow images for the project website
+!docs/**/*.png
