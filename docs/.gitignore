@@ -1,0 +1,2 @@
+# The root .gitignore excludes *.png; keep the website screenshots.
+!static/images/gui/*.png

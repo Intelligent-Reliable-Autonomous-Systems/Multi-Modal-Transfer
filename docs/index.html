@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="Multi Modal Transfer Framework for Crop Prediction Tasks.">
+        content="Cross-regional grapevine cold hardiness prediction via learned multimodal latent representations.">
   <meta name="keywords" content="Grape Cold Hardiness, Hybrid Modeling, Multi Modal Transfer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cross-Regional Grapevine Cold Hardiness Prediction via Learned Multimodal Latent Representations</title>
@@ -18,13 +18,47 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/wofost_icon.png">
+  <link rel="icon" href="./static/images/favicon.svg">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
+
+  <style>
+    .gui-figure {
+      margin: 0 0 2.5rem 0;
+    }
+    .gui-figure img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+    }
+    .gui-figure figcaption {
+      margin-top: 0.75rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    .gui-step {
+      margin-top: 2rem;
+    }
+    .feature-box {
+      height: 100%;
+      padding: 1.25rem;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      text-align: left;
+    }
+    .feature-box .icon {
+      color: #485fc7;
+      margin-bottom: 0.5rem;
+    }
+    .feature-box h3 {
+      margin-bottom: 0.5rem !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -38,16 +72,15 @@
   </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/DMC-MTL-Site/">
-      <span class="icon">
+      <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/Multi-Modal-Transfer/">
+        <span class="icon">
           <i class="fas fa-home"></i>
-      </span>
+        </span>
       </a>
-
-
-      </div>
+      <a class="navbar-item" href="#functionality">Functionality</a>
+      <a class="navbar-item" href="#gui">GUI</a>
+      <a class="navbar-item" href="#BibTeX">BibTeX</a>
     </div>
-
   </div>
 </nav>
 
@@ -59,8 +92,12 @@
         <div class="column has-text-centered">
           <h1 class="title is-1 publication-title">Cross-Regional Grapevine Cold Hardiness Prediction via Learned Multimodal Latent Representations</h1>
           <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://intelligent-reliable-autonomous-systems.github.io/Multi-Modal-Transfer/">William Solow<sup>1</sup>, Paola Pesantez-Cabrera<sup>2</sup>, Markus Keller<sup>2</sup>, Lav Khot<sup>2</sup>, Sandhya Saisubramanian<sup>1</sup>, Alan Fern</a><sup>1</sup>,</span>
+            <span class="author-block">William Solow<sup>1</sup>,</span>
+            <span class="author-block">Paola Pesantez-Cabrera<sup>2</sup>,</span>
+            <span class="author-block">Markus Keller<sup>2</sup>,</span>
+            <span class="author-block">Lav Khot<sup>2</sup>,</span>
+            <span class="author-block">Sandhya Saisubramanian<sup>1</sup>,</span>
+            <span class="author-block">Alan Fern<sup>1</sup></span>
           </div>
 
           <div class="is-size-5 publication-authors">
@@ -72,7 +109,7 @@
             <div class="publication-links">
               <!-- PDF Link. -->
               <span class="link-block">
-                <a href="https://ijcai.org/proceedings/2026/826"
+                <a href="https://arxiv.org/pdf/2608.31097"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -81,7 +118,7 @@
                 </a>
               </span>
 
-              <!-- ArXiv Link-->
+              <!-- ArXiv Link. -->
               <span class="link-block">
                 <a href="https://arxiv.org/abs/2608.31097"
                    class="external-link button is-normal is-rounded is-dark">
@@ -100,27 +137,26 @@
                       <i class="fab fa-github"></i>
                   </span>
                   <span>Code</span>
-                  </a>
+                </a>
               </span>
 
-              <!-- Documentation Link. -->
+              <!-- Data Source Link. -->
               <span class="link-block">
                 <a href="https://weather.wsu.edu/"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
-                      <i class="far fa-images"></i>
+                      <i class="fas fa-cloud-sun"></i>
                   </span>
                   <span>AgWeatherNet</span>
-                  </a>
+                </a>
+              </span>
             </div>
-
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 
 
 <section class="section">
@@ -131,26 +167,204 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-          Accurate daily predictions of cold hardiness in woody plants are critical in regions where freezing 
-          temperatures can damage dormant buds and reduce seasonal yield. Existing biophysical, hybrid, and deep 
-          learning models have shown high predictive accuracy when trained on local data but remain largely 
-          site-specific. The limited availability of cold hardiness data, coupled with the lack of 
-          principled methods for transferring cold hardiness predictions to new regions and cultivars, has limited 
-          the broader adoption and practical utility of these approaches, particularly in data-scarce regions. To 
-          address these limitations, we propose a cold hardiness prediction framework that learns a transferable 
-          latent representation by capturing region-specific variation through learned embeddings. To enable 
-          prediction in previously unseen regions, we infer embeddings from (1) text descriptions of the cultivar 
-          and growing region, and (2) limited historical observations, supporting both zero-shot and few-shot 
-          transfer. Experiments on datasets from six regions across North America demonstrate that our approach 
-          consistently outperforms state-of-the-art cold hardiness prediction methods, yielding more accurate 
+          Accurate daily predictions of cold hardiness in woody plants are critical in regions where freezing
+          temperatures can damage dormant buds and reduce seasonal yield. Existing biophysical, hybrid, and deep
+          learning models have shown high predictive accuracy when trained on local data but remain largely
+          site-specific. The limited availability of cold hardiness data, coupled with the lack of
+          principled methods for transferring cold hardiness predictions to new regions and cultivars, has limited
+          the broader adoption and practical utility of these approaches, particularly in data-scarce regions. To
+          address these limitations, we propose a cold hardiness prediction framework that learns a transferable
+          latent representation by capturing region-specific variation through learned embeddings. To enable
+          prediction in previously unseen regions, we infer embeddings from (1) text descriptions of the cultivar
+          and growing region, and (2) limited historical observations, supporting both zero-shot and few-shot
+          transfer. Experiments on datasets from six regions across North America demonstrate that our approach
+          consistently outperforms state-of-the-art cold hardiness prediction methods, yielding more accurate
           predictions and substantially improving transfer to data-scarce regions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="functionality">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">What's in the Repository</h2>
+        <div class="content has-text-justified">
+          <p>
+          The repository contains everything needed to reproduce the paper and to try the trained models
+          interactively. Every model predicts daily <b>LTE50</b>, the temperature at which 50% of
+          dormant grapevine buds are killed by frost, from daily weather. A shared latent representation is
+          conditioned on embeddings of the <b>region</b>, <b>weather station</b>, <b>vineyard site</b>, and
+          <b>cultivar</b>. The interactive tool lets you produce those embeddings in three ways.
+          </p>
         </div>
       </div>
     </div>
 
+    <div class="columns is-multiline">
+      <div class="column is-one-third">
+        <div class="feature-box">
+          <span class="icon is-medium"><i class="fas fa-fingerprint fa-lg"></i></span>
+          <h3 class="title is-5">Learned Embeddings</h3>
+          <p>For regions, sites, and cultivars seen in training, predict directly from the learned embedding for each one.</p>
+        </div>
+      </div>
+      <div class="column is-one-third">
+        <div class="feature-box">
+          <span class="icon is-medium"><i class="fas fa-align-left fa-lg"></i></span>
+          <h3 class="title is-5">Zero-Shot from Text</h3>
+          <p>Infer embeddings from plain-language descriptions of the region, station, site, and cultivar, encoded with a sentence-transformer. No local cold hardiness data is needed.</p>
+        </div>
+      </div>
+      <div class="column is-one-third">
+        <div class="feature-box">
+          <span class="icon is-medium"><i class="fas fa-history fa-lg"></i></span>
+          <h3 class="title is-5">Few-Shot from History</h3>
+          <p>Infer embeddings from a handful of past seasons of measured cold hardiness at the target site.</p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="feature-box">
+          <span class="icon is-medium"><i class="fas fa-flask fa-lg"></i></span>
+          <h3 class="title is-5">Training &amp; Experiments (<code>dmc-mtl/</code>)</h3>
+          <p>Configurable training for two model families: <b>hybrid</b> models, where a recurrent network predicts
+          the parameters of the biophysical Ferguson cold hardiness model, and <b>deep</b> recurrent models
+          that predict LTE50 directly. Includes held-out-region transfer experiments and plotting utilities.</p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="feature-box">
+          <span class="icon is-medium"><i class="fas fa-desktop fa-lg"></i></span>
+          <h3 class="title is-5">Interactive GUI (<code>gui/</code>)</h3>
+          <p>A desktop app, started with <code>launch_gui</code>, that ships with pretrained hybrid and deep models.
+          Choose a model, a vineyard, and a season of weather, pick a prediction mode, and plot the predicted
+          cold hardiness against field measurements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 
+<section class="section" id="gui">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">The Interactive GUI</h2>
+        <div class="content has-text-justified">
+          <p>
+          The screenshots below go through one full session. We predict cold hardiness for <i>Riesling</i> at
+          Prosser, Washington (Roza2 station) during the 2022&ndash;2023 dormant season, using the hybrid
+          model trained on all regions. We then compare the three ways of producing embeddings.
+          </p>
+        </div>
+      </div>
+    </div>
 
+    <!-- Step 1 -->
+    <h3 class="title is-4 gui-step">1. Choose a Trained Model</h3>
+    <figure class="gui-figure">
+      <a href="./static/images/gui/01_model_browser.png" target="_blank"><img src="./static/images/gui/01_model_browser.png"
+           alt="Model Selection window listing trained model runs, a read-only config.yaml viewer, and checkpoint selection."></a>
+      <figcaption>
+        <b>Model Selection.</b> Browse every pretrained run, grouped by model family
+        (<code>FoundationDeep</code>, <code>FoundationDMC</code>) and training regions. Selecting a run shows
+        its <code>config.yaml</code> with syntax highlighting and lists its checkpoints. <i>Load Model</i>
+        opens the selected checkpoint.
+      </figcaption>
+    </figure>
+
+    <!-- Step 2 -->
+    <h3 class="title is-4 gui-step">2. Choose a Target and a Weather Season</h3>
+    <figure class="gui-figure">
+      <a href="./static/images/gui/02_select_direct.png" target="_blank"><img src="./static/images/gui/02_select_direct.png"
+           alt="Select Data window with the loaded model summary, weather data selectors, prediction target selectors, and the Predict Directly mode selected."></a>
+      <figcaption>
+        <b>Select Data.</b> The left column summarizes the loaded model and selects a season of historical
+        weather by region, station, and year. The right column sets the <b>prediction target</b>: the region,
+        station, vineyard site, and cultivar whose embeddings condition the model. In <i>Predict
+        Directly</i> mode, the model uses the embeddings it learned for that target in training.
+      </figcaption>
+    </figure>
+
+    <!-- Step 3 -->
+    <h3 class="title is-4 gui-step">3. Transfer with Text or Historical Data</h3>
+    <div class="columns">
+      <div class="column is-half">
+        <figure class="gui-figure">
+          <a href="./static/images/gui/03_select_text.png" target="_blank"><img src="./static/images/gui/03_select_text.png"
+               alt="Predict from Text mode showing editable natural-language descriptions of the region and station."></a>
+          <figcaption>
+            <b>Predict from Text (zero-shot).</b> Each target field is filled with an editable description,
+            such as the climate, soils, and location of the region and station. The text is encoded to infer
+            the embeddings. Change the wording to see how the prediction changes, or describe a region with
+            no cold hardiness data at all.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="column is-half">
+        <figure class="gui-figure">
+          <a href="./static/images/gui/04_select_history.png" target="_blank"><img src="./static/images/gui/04_select_history.png"
+               alt="Predict from Historical Data mode showing a checklist of past seasons, with four seasons selected."></a>
+          <figcaption>
+            <b>Predict from Historical Data (few-shot).</b> Check the past seasons of measured cold
+            hardiness to condition on. Here, four earlier seasons are used to infer the embeddings for the
+            target vineyard.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <h3 class="title is-4 gui-step">4. Inspect the Prediction</h3>
+    <figure class="gui-figure">
+      <a href="./static/images/gui/05_prediction_direct.png" target="_blank"><img src="./static/images/gui/05_prediction_direct.png"
+           alt="LTE50 Prediction window plotting daily minimum, average, and maximum temperature, predicted LTE50, and measured LTE50 for 2022-2023, with an RMSE of 0.90 degrees C."></a>
+      <figcaption>
+        <b>LTE50 Prediction.</b> Predicted daily cold hardiness (purple) is plotted with the season's minimum,
+        average, and maximum temperatures. When field measurements exist for the target and season, they are
+        overlaid (green &times;) and the seasonal RMSE is reported. A side panel records the model, mode,
+        target, and weather source. Here, <i>Predict Directly</i> tracks acclimation through the fall,
+        midwinter hardiness, and spring deacclimation, with an RMSE of 0.90&nbsp;&deg;C.
+      </figcaption>
+    </figure>
+
+    <div class="columns">
+      <div class="column is-half">
+        <figure class="gui-figure">
+          <a href="./static/images/gui/07_prediction_text.png" target="_blank"><img src="./static/images/gui/07_prediction_text.png"
+               alt="LTE50 prediction using the Predict from Text mode, with an RMSE of 0.97 degrees C."></a>
+          <figcaption>
+            <b>Text-conditioned prediction</b> for the same target and season. Embeddings inferred only from
+            the text descriptions give an RMSE of 0.97&nbsp;&deg;C, close to the learned embeddings.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="column is-half">
+        <figure class="gui-figure">
+          <a href="./static/images/gui/06_prediction_history.png" target="_blank"><img src="./static/images/gui/06_prediction_history.png"
+               alt="LTE50 prediction using the Predict from Historical Data mode conditioned on four seasons, with an RMSE of 1.73 degrees C."></a>
+          <figcaption>
+            <b>History-conditioned prediction</b> using four past seasons (2017&ndash;2022). The side panel
+            lists the seasons used. The RMSE is 1.73&nbsp;&deg;C.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="content has-text-centered">
+      <p>
+        To run the GUI yourself, follow the setup instructions in
+        <a href="https://github.com/Intelligent-Reliable-Autonomous-Systems/Multi-Modal-Transfer/tree/main/gui"><code>gui/</code></a>
+        and run <code>launch_gui</code>.
+      </p>
+    </div>
+  </div>
+</section>
 
 
 <section class="section" id="BibTeX">
@@ -159,10 +373,9 @@
     <pre><code>@inproceedings{solow2026,
   title     = {Cross-Regional Grapevine Cold Hardiness Prediction via Learned Multimodal Latent Representations},
   author    = {Solow, William and Pesantez-Cabrera, Paola and Keller, Markus and Khot, Lav and Saisubramanian, Sandhya and Fern, Alan},
-  booktitle = {To Appear in Proceedings of the Fourty-First AAAI Conference on Artificial Intelligence. {AAAI-27}},
-
-}
-  </code></pre>
+  booktitle = {To Appear in Proceedings of the Forty-First AAAI Conference on Artificial Intelligence {(AAAI-27)}},
+  year      = {2027}
+}</code></pre>
   </div>
 </section>
 
@@ -170,7 +383,7 @@
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
-      <a class="icon-link" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/DMC-MTL" class="external-link" disabled>
+      <a class="icon-link external-link" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/Multi-Modal-Transfer">
         <i class="fab fa-github"></i>
       </a>
     </div>
@@ -179,7 +392,7 @@
         <div class="content">
           <p>
             This website was built using the Nerfies <a
-            href="https://github.com/nerfies/nerfies.github.io">source code</a>
+            href="https://github.com/nerfies/nerfies.github.io">source code</a>.
           </p>
         </div>
       </div>
